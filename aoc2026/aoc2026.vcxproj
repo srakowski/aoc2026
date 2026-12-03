@@ -147,6 +147,7 @@
     <ClCompile Include="filelib.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="day.h" />
     <ClInclude Include="filelib.h" />
     <ClInclude Include="std.h" />
   </ItemGroup>

@@ -1,3 +1,6 @@
+#include "day.h"
+#ifdef D3
+
 #include "std.h"
 #include "filelib.h"
 
@@ -15,3 +18,5 @@ int main(int argc, char** argv)
 
 	flib_Destroy(lines);
 }
+
+#endif

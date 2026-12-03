@@ -1,4 +1,6 @@
-#if 0
+#include "day.h"
+#ifdef D2
+
 #include "std.h"
 
 static int map(char c);

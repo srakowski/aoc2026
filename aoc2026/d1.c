@@ -1,4 +1,6 @@
-#if 0
+#include "day.h"
+#ifdef D1
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -63,4 +65,5 @@ int main(int argc, char** argv)
 
 	return EXIT_SUCCESS;
 }
+
 #endif
