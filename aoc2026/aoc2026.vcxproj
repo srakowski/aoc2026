@@ -143,8 +143,11 @@
       <CompileAs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">CompileAsC</CompileAs>
     </ClCompile>
     <ClCompile Include="d2.c" />
+    <ClCompile Include="d3.c" />
+    <ClCompile Include="filelib.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="filelib.h" />
     <ClInclude Include="std.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

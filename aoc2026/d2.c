@@ -1,3 +1,4 @@
+#if 0
 #include "std.h"
 
 static int map(char c);
@@ -82,3 +83,5 @@ static int map(char c)
 	if (c == 'v') return 6;
 	return 0;
 }
+
+#endif

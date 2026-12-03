@@ -21,9 +21,18 @@
     <ClCompile Include="d2.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="filelib.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="d3.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="std.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="filelib.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
