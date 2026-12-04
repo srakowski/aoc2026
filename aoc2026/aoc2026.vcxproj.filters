@@ -27,6 +27,9 @@
     <ClCompile Include="d3.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="d4.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="std.h">

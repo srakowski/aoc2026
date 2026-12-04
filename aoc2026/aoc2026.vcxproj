@@ -144,6 +144,7 @@
     </ClCompile>
     <ClCompile Include="d2.c" />
     <ClCompile Include="d3.c" />
+    <ClCompile Include="d4.c" />
     <ClCompile Include="filelib.c" />
   </ItemGroup>
   <ItemGroup>
