@@ -60,27 +60,16 @@ int main(int argc, char** argv)
 
 	long op_result = 0;
 	for (int i = 0; i < instruction_count; i++)
+	for (int j = 0; j < instruction_count; j++)
+	for (int k = 0; k < instruction_count; k++)
 	{
 		fm_Reset(fm);
 		op_result = fm_Apply(fm, instructions[i]);
 		add_result(op_result, results, &result_count);
-
-		for (int j = 0; j < instruction_count; j++)
-		{
-			fm_Reset(fm);
-			fm_Apply(fm, instructions[i]);
-			op_result = fm_Apply(fm, instructions[j]);
-			add_result(op_result, results, &result_count);
-
-			for (int k = 0; k < instruction_count; k++)
-			{
-				fm_Reset(fm);
-				fm_Apply(fm, instructions[i]);
-				fm_Apply(fm, instructions[j]);
-				long op_result = fm_Apply(fm, instructions[k]);
-				add_result(op_result, results, &result_count);
-			}
-		}
+		op_result = fm_Apply(fm, instructions[j]);
+		add_result(op_result, results, &result_count);
+		op_result = fm_Apply(fm, instructions[k]);
+		add_result(op_result, results, &result_count);
 	}
 
 	fm_Destroy(fm);
