@@ -30,6 +30,12 @@
     <ClCompile Include="d4.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="d5.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="fm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="std.h">
@@ -39,6 +45,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="day.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="fm.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

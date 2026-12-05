@@ -145,11 +145,14 @@
     <ClCompile Include="d2.c" />
     <ClCompile Include="d3.c" />
     <ClCompile Include="d4.c" />
+    <ClCompile Include="d5.c" />
     <ClCompile Include="filelib.c" />
+    <ClCompile Include="fm.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="day.h" />
     <ClInclude Include="filelib.h" />
+    <ClInclude Include="fm.h" />
     <ClInclude Include="std.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
