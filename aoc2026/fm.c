@@ -84,9 +84,23 @@ void fm_Reset(FANCY_MICROWAVE* self)
 	self->buffer[0] = '0';
 }
 
+void fm_Set(FANCY_MICROWAVE* self, long value)
+{
+	assert(self);
+	memset(self->buffer, 0, sizeof(self->buffer));
+	sprintf(self->buffer, "%ld", value);
+}
+
+
 long fm_Apply(FANCY_MICROWAVE* self, FM_INSTRUCTION ins)
 {
 	assert(self);
+
+#ifdef P2
+	char buffer_cpy[1024];
+	memset(buffer_cpy, 0, sizeof(buffer_cpy));
+	strcat(buffer_cpy, self->buffer);
+#endif
 
 	char* end;
 	long value = 0;
@@ -146,6 +160,14 @@ long fm_Apply(FANCY_MICROWAVE* self, FM_INSTRUCTION ins)
 			self->buffer[len - 1] = 0;
 		}
 	}
+
+#ifdef P2
+	if (strlen(self->buffer) > 4)
+	{
+		memset(self->buffer, 0, sizeof(self->buffer));
+		strcat(self->buffer, buffer_cpy);
+	}
+#endif
 
 	return strlen(self->buffer) > 0 ? strtol(self->buffer, &end, 10) : 0;
 }

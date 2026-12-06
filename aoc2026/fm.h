@@ -23,6 +23,9 @@ typedef struct fancyMicrowave FANCY_MICROWAVE;
 FANCY_MICROWAVE* fm_Create();
 void fm_Destroy(FANCY_MICROWAVE* self);
 void fm_Reset(FANCY_MICROWAVE* self);
+void fm_Set(FANCY_MICROWAVE* self, long value);
 long fm_Apply(FANCY_MICROWAVE* self, FM_INSTRUCTION instruction);
+
+#define P2
 
 #endif // !

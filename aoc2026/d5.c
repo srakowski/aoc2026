@@ -5,6 +5,8 @@
 #include "filelib.h"
 #include "fm.h"
 
+#define BUFFER_SIZE 10000
+
 static void add_result(long op_result, long *results, int *result_count)
 {
 	if (op_result <= 0) return;
@@ -24,7 +26,36 @@ static void add_result(long op_result, long *results, int *result_count)
 		*result_count = *result_count + 1;
 	}
 
-	assert(*result_count < 1024);
+	assert(*result_count < BUFFER_SIZE);
+}
+
+static void find_mutations(
+	FANCY_MICROWAVE* fm,
+	FM_INSTRUCTION* instructions,
+	int instruction_count,
+	long* results,
+	int* result_count,
+	int start_idx)
+{
+	const int count = *result_count;
+	for (int r = start_idx; r < count; r++)
+	{
+		for (int i = 0; i < instruction_count; i++)
+		{
+			fm_Set(fm, results[r]);
+			long op_result = fm_Apply(fm, instructions[i]);
+			add_result(op_result, results, result_count);
+		}
+	}
+
+	// if we didn't find any new values then we're done...
+	if (count == *result_count)
+	{
+		return;
+	}
+
+	// else we descend with the new values we added
+	find_mutations(fm, instructions, instruction_count, results, result_count, count);
 }
 
 int main(int argc, char** argv)
@@ -52,12 +83,13 @@ int main(int argc, char** argv)
 	}
 	flib_Destroy(lines);
 
-	long results[1024];
+	long results[BUFFER_SIZE];
 	memset(results, 0, sizeof(results));
 	int result_count = 0;
 
 	FANCY_MICROWAVE* fm = fm_Create();
 
+#ifndef P2
 	long op_result = 0;
 	for (int i = 0; i < instruction_count; i++)
 	for (int j = 0; j < instruction_count; j++)
@@ -71,17 +103,29 @@ int main(int argc, char** argv)
 		op_result = fm_Apply(fm, instructions[k]);
 		add_result(op_result, results, &result_count);
 	}
+#else
+	// Find all initial possible numbers with a single instruction.
+	for (int i = 0; i < instruction_count; i++)
+	{
+		fm_Reset(fm);
+		long op_result = fm_Apply(fm, instructions[i]);
+		add_result(op_result, results, &result_count);
+	}
+
+	// recursively find single mutations that produce results we haven't found before
+	find_mutations(fm, instructions, instruction_count, results, &result_count, 0);
+#endif
 
 	fm_Destroy(fm);
 
 	long result = 0;
 	for (int r = 0; r < result_count; r++)
 	{
+		printf("%ld\n", results[r]);
 		result += results[r];
-		printf("%ld\n", result);
 	}
 
-	printf("Result P1: %d\n", result);
+	printf("Result: %ld\n", result);
 }
 
 #endif
