@@ -1,6 +1,6 @@
 #ifndef _DAY_H_
 #define _DAY_H_
 
-#define D5
+#define D6
 
 #endif

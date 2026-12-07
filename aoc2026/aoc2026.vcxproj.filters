@@ -36,6 +36,9 @@
     <ClCompile Include="fm.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="d6.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="std.h">
