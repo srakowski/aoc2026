@@ -5,9 +5,11 @@
 #include "filelib.h"
 
 #define MAX_NODES 3000
+#define GRID_DIM 41
 
 typedef struct {
 	short pt;
+	bool mapped;
 	short edge_count;
 	short edges[32];
 } NODE;
@@ -133,7 +135,112 @@ static void measure(NODE* nodes, short corner, int i)
 			break;
 		}
 	}
-	printf("%d\n", width);
+	// printf("%d\n", width);
+}
+
+static NODE* find_next_node(NODE* nodes, NODE *node, int with_paths, int min_edges)
+{
+	NODE* next_node = NULL;
+	for (int e = 0; e < node->edge_count; e++)
+	{
+		short next_node_id = node->edges[e];
+		next_node = &nodes[next_node_id];
+		if (next_node->mapped == true)
+		{
+			next_node = NULL;
+			continue; // skip already mapped
+		}
+
+		if (min_edges > 0 && next_node->edge_count != min_edges)
+		{
+			next_node = NULL;
+			continue;
+		}
+
+		int paths = 0;
+		for (int e2 = 0; e2 < next_node->edge_count; e2++)
+		{
+			if (nodes[next_node->edges[e2]].mapped == true) continue;
+			paths++;
+		}
+
+		if (paths > with_paths)
+			continue;
+
+		break;
+	}
+	assert(next_node);
+	return next_node;
+}
+
+static void fill_in(short grid[42][42], NODE* nodes, short node_id, int row, int col)
+{
+	if (col == 0)
+	{
+		// printf("\n%d: ", row);
+	}
+
+	grid[row][col] = node_id;
+	NODE *node = &nodes[node_id];
+	node->mapped = true; // mark mapped clearing id
+	//printf("%04d-", node_id);
+
+	// FILL IN THIS ROW
+	int next_col = col + 1;
+	if (next_col < GRID_DIM) // UNTIL WE REACH THE END OF THE ROW
+	{
+		/*
+			Starting from
+			0-A-D-F
+			| | | |
+			B-C-E-G
+			| | | |
+			H-I-J-K
+			We have A or B it doesn't matter which one, they both have 2 paths away which we must check, but
+			assume we land on A the next recursive call brings us to... 
+			0-0-D-F
+			| | | |
+			B-C-E-G
+			| | | |
+			H-I-J-K
+			now D or C are next, D will have 2 non pt==0 node, C will have 3 so we just always just find
+			one with 2 paths away until we get to F
+
+			// Once we reach D, F will have only 1 path with pt != 0, we we need to find
+			// the one with 1 valid path
+		*/
+
+		int sides = ((row > 0 && row < GRID_DIM - 1 && col == 0) || row == GRID_DIM - 2) && col < GRID_DIM - 2 ? 4 : 0;
+		NODE* next_node = find_next_node(nodes, node, next_col == GRID_DIM - 1 || row == GRID_DIM - 1 ? 1 : 2, sides);
+		fill_in(grid, nodes, next_node->pt, row, next_col);
+	}
+	
+	// IF AT THE END OF THE ROW, POP THE STACK BACK TO THE 0 COL
+
+	// GO TO THE NEXT ROW AND REPEAT
+	/* 
+		We're back at the first col of this row..
+		0-0-0-0
+		| | | |
+		B-C-E-G
+		| | | |
+		H-I-J-K
+		| |
+		L-M
+		So the node we started on should only have 1 node, B, with 2 paths out where pt != 0
+		unless we're at H (GRID_DIM - 1) where we'll have to find the node with only 1..
+
+		But both H and C will have 2, so on the first 1 we need to find the one with 4 edges...
+	*/
+
+	//int next_row = row + 1;
+	//while (next_row < GRID_DIM)
+	//{
+	//	NODE* next_node = find_next_node(nodes, node, next_row == GRID_DIM - 1 ? 1 : 2, 0);
+	//	fill_in(grid, nodes, next_node->pt, next_row, col);
+	//	next_row++;
+	//	printf("\n");
+	//}
 }
 
 int main(int argc, char** argv)
@@ -151,7 +258,7 @@ int main(int argc, char** argv)
 		short p1 = strtol(line, &end, 10);
 		if (p1 == 0)
 		{
-			printf("1. %s", line);
+			// printf("1. %s", line);
 			assert(false);
 		}
 		end += 1;
@@ -235,7 +342,7 @@ int main(int argc, char** argv)
 		if (cn == 0)
 			continue;
 
-		printf("%d:%d\n", n, counts2[n]);
+		// printf("%d:%d\n", n, counts2[n]);
 		int i = counts2[n];
 		assert(i == 5 || i == 4 || i == 3);
 	}
@@ -250,6 +357,51 @@ int main(int argc, char** argv)
 	find_center(nodes, fc, fc_node.edges[0], fc_node.edges[1], path, &path_count);
 	int index_of_center = (path_count / 2);
 	printf("Result: %d\n", path[index_of_center]);
+
+
+	// I checked the thing is 42x42, so we'll need to track on a grid that size
+	for (int corn = 0; corn < 4; corn++)
+	{
+		for (int n = 0; n < MAX_NODES; n++)
+			nodes[n].mapped = false;
+
+		short grid[42][42];
+		memset(grid, 0, sizeof(grid));
+		int row = 0;
+		NODE* next_node = &nodes[corners[corn]];
+		while (true)
+		{
+			fill_in(grid, nodes, next_node->pt, row, 0);
+			if (row == GRID_DIM - 1)
+			{
+				break;
+			}
+			next_node = find_next_node(nodes, next_node, row == GRID_DIM - 1 ? 1 : 2, 0);
+			row++;
+		}
+
+		printf("%d\n", corners[corn]);
+		for (int y = 0; y < GRID_DIM; y++)
+			for (int x = 0; x < GRID_DIM; x++)
+			{
+				switch (grid[y][x])
+				{
+				case 1:
+					printf("1: (%d,%d)\n", 26 + x, 60 - y);
+					break;
+				case 2:
+					printf("2: (%d,%d)\n", 26 + x, 60 - y);
+					break;
+				case 3:
+					printf("3: (%d,%d)\n", 26 + x, 60 - y);
+					break;
+				case 2026:
+					printf("2026: (%d,%d)\n", 26 + x, 60 - y);
+					break;
+				}
+			}
+	}
+
 
 #ifdef COMPLETELY_WRONG_WAY
 	int result = 0;
